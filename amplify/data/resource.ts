@@ -11,7 +11,9 @@ const schema = a.schema({
       content: a.string(),
       createdAt: a.datetime(),
     })
-    .authorization((allow) => [allow.publicApiKey()]),
+    .authorization((allow) => [
+      allow.owner(), // Only the creator can read/update/delete their notes
+    ]),
 });
 
 export type Schema = ClientSchema<typeof schema>;
@@ -19,9 +21,6 @@ export type Schema = ClientSchema<typeof schema>;
 export const data = defineData({
   schema,
   authorizationModes: {
-    defaultAuthorizationMode: 'apiKey',
-    apiKeyAuthorizationMode: {
-      expiresInDays: 30,
-    },
+    defaultAuthorizationMode: 'userPool',
   },
 });
